@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Amoomty's World ❤️</title>
+  <meta property="og:title" content="Amoomty's Birthday ❤️">
+  <meta property="og:description" content="كل سنة وإنتي طيبة يا أغلى حد في حياتي">
+  <meta property="og:image" content="https://files.catbox.moe/s5wtt3.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box; font-family:'Cairo', sans-serif;}
+    body { margin:0; background:#f9f0f2; color:#444; overflow-x:hidden; -webkit-tap-highlight-color: transparent; }
+
+    /* شاشات القفل والترحيب */
+    #step1 { position:fixed; inset:0; background:#ffc1cc; display:flex; align-items:center; justify-content:center; z-index:100; }
+    #step2 { position:fixed; inset:0; background:#fff; display:none; flex-direction:column; align-items:center; justify-content:center; z-index:90; text-align:center; }
+    #step3 { display:none; }
+
+    .lock-card { background:#fff; padding:30px; border-radius:30px; text-align:center; width:85%; max-width:320px; box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+    input { width:100%; padding:12px; margin:15px 0; border:2px solid #ffdde1; border-radius:15px; text-align:center; font-size:1.2rem; outline:none; }
+    
+    /* الزراير وتأثير التنوير (Hover) */
+    .btn-action { 
+      padding:12px 30px; background:#ffb6c1; color:#fff; border:none; border-radius:25px; 
+      font-weight:bold; cursor:pointer; transition: 0.3s; opacity: 0.8;
+    }
+    .btn-action:hover, .btn-action:active { opacity: 1; background:#d63384; transform: scale(1.05); box-shadow: 0 5px 15px rgba(214,51,132,0.3); }
+
+    /* الهيدر والـ Navbar */
+    header { background:#ffc1cc; padding:40px 10px 20px; text-align:center; border-bottom-left-radius:40px; border-bottom-right-radius:40px; }
+    header h1 { color:#fff; font-size:1.6rem; margin-bottom:20px; }
+    
+    .nav-container { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn { 
+      background: #eee; border: none; padding: 10px 15px; border-radius: 50px; 
+      color: #888; font-weight: bold; cursor: pointer; display: flex; align-items: center; 
+      gap: 5px; font-size: 0.85rem; transition: 0.3s;
+    }
+    /* الزرار ينور لما تلمسه أو يكون هو اللي شغال */
+    .nav-btn:hover, .nav-btn:active, .nav-btn.active { 
+        background: #fff; color: #ff8da1; transform: scale(1.05); 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .page { display:none; padding:20px; max-width:800px; margin:auto; animation: fadeIn 0.5s; }
+    .active-page { display:block; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    .content-card { background:#fff; padding:20px; border-radius:25px; box-shadow:0 5px 15px rgba(0,0,0,0.03); margin-top:10px; }
+
+    .moon-box { display: flex; justify-content: space-between; gap: 10px; margin: 15px 0; }
+    .moon-item { width: 48%; text-align: center; }
+    .moon-item img { width: 100%; height: 180px; object-fit: cover; border-radius: 15px; border: 3px solid #fce4ec; }
+    .moon-emoji { font-size: 1.8rem; margin-top: 5px; display: block; }
+
+    .gallery { display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap:12px; }
+    .gallery img { width:100%; height:160px; object-fit:cover; border-radius:15px; background: #eee; transition: 0.3s; }
+    .gallery img:hover { transform: scale(1.03); }
+    .v-item { width:100%; height:200px; border-radius:15px; overflow:hidden; background:#000; position:relative; }
+
+    .love-letter { white-space:pre-line; line-height:1.9; text-align:justify; color:#444; font-size:1.05rem; }
+  </style>
+</head>
+<body>
+
+<div id="step1">
+  <div class="lock-card">
+    <h2 style="color:#ff8da1">💖 دخلي كلمة السر💖</h2>
+    <input type="text" id="pass" placeholder="تاريخ مميز لينا">
+    <button class="btn-action" onclick="checkPass()">ادخلي قلبي✨</button>
+  </div>
+</div>
+
+<div id="step2">
+  <h1 style="color:#ff8da1">Happy Birth Day Amoomty ❤️</h1>
+  <button class="btn-action" style="font-size: 1.3rem;" onclick="goMain()">Enter😍</button>
+</div>
+
+<div id="step3">
+  <header>
+    <h1>Amoomty's World ❤️</h1>
+    <div class="nav-container">
+      <button class="nav-btn active" onclick="showTab('home', this)">❤️ Love Letter</button>
+      <button class="nav-btn" onclick="showTab('music', this)">🎵 Music</button>
+      <button class="nav-btn" onclick="showTab('gal', this)">🌷 Gallery</button>
+    </div>
+  </header>
+
+  <div id="home" class="page active-page">
+    <div class="content-card">
+      <h3 style="text-align:center; color:#ff8da1;">🌙 مراحل اكتمال القمر 🌙</h3>
+      <div class="moon-box">
+        <div class="moon-item">
+          <img src="https://i.ibb.co/hRPfwWgQ/IMG-20250115-WA0083.jpg">
+          <span class="moon-emoji">🌑</span>
+        </div>
+        <div class="moon-item">
+          <img src="https://i.ibb.co/VYtQB740/IMG-20250115-WA0083.jpg">
+          <span class="moon-emoji">🌕</span>
+        </div>
+      </div>
+      <hr style="border:0; border-top:1px dashed #ffc1cc; margin:20px 0;">
+      <div class="love-letter">
+كل سنة وإنتي طيبة،
+النهارده يوم مهم بالنسبة لي قبل ما يكون مجرد عيد ميلاد. اليوم اللي اتولدت فيه إنسانة قدرت تغير فيا حاجات كتير من غير ما تحاول.
+من أول ما دخلتي حياتي وأنا حاسس إن في حاجة اختلفت. بقيت أهدى، أفكر أكتر، وأفرح بالحاجات الصغيرة. وجودك خلاني أحس إن الدنيا أحن، وإن في حد ينفع أرجع له مهما كان اليوم تقيل.
+يمكن ما بعرفش أعبر قوي، ويمكن أوقات بسكت أكتر ما أتكلم، بس الحقيقة إنك فارقة معايا أكتر ما تتخيلي. فارقة في تفكيري، وفي إحساسي، وفي كل تفاصيل يومي.
+بحبك علشان على طبيعتك، علشان كل حاجة فيكي حقيقية، ضحكتك، زعلك، وطريقتك اللي مفيش زيها.
+بحب إحساسي وأنا معاكي، الإحساس اللي بحس فيه إني مرتاح، ومش محتاج أكون شخص غير نفسي. بحب إنك فاهماني من غير شرح، وحاسة بيا حتى وأنا ساكت.
+عدت علينا أيام حلوة، وأيام مش سهلة، بس وجودك في حياتي دايمًا كان فرق. كنت بحس إن أي حاجة صعبة ممكن تعدي، وإن في أمل طول ما إنتي موجودة.
+في عيد ميلادك، بتمنى لك راحة البال قبل أي حاجة. بتمنى لك أيام بسيطة من غير ضغط، وضحكة طالعة من قلبك، ونجاح يفرحك. بتمنى إنك توصلي لكل اللي نفسك فيه، حتى الحاجات اللي مخبياها جواكي ومش بتتكلمي عنها.
+وأتمنى أكون دايمًا شخص يضيف ليكي، يفرحك، ويكون جنبك في أي وقت تحتاجيه.
+كل سنة وإنتي بخير يا امونتي 🙈❤️❤️،
+وكل سنة وإنتي مكانك ثابت في قلبي،
+ويا رب الأيام الجاية تكون أحلى ليكي من أي حاجة فاتت وعايز اقولككك انيييي بحبككك اويييييييي😭❤️❤️❤️
+      </div>
+    </div>
+  </div>
+
+  <div id="music" class="page">
+    <div class="content-card" style="text-align:center">
+      <h3 style="color:#ff8da1">انتي القمر فعلا 😭❤️</h3>
+      <audio controls style="width:100%; margin-top:10px;">
+        <source src="https://files.catbox.moe/3ey31i.m4a">
+      </audio>
+    </div>
+  </div>
+
+  <div id="gal" class="page">
+    <div class="content-card">
+      <h3 style="text-align:center; color:#ff8da1; margin-bottom:15px;">ذكرياتنا 🌷</h3>
+      <div class="gallery">
+        <img src="https://files.catbox.moe/87wq5c.jpg">
+        <img src="https://files.catbox.moe/tkziy7.jpg">
+        <img src="https://files.catbox.moe/cu2gbw.jpg">
+        <img src="https://files.catbox.moe/vu5r7a.jpg">
+        <img src="https://files.catbox.moe/nhccnn.jpg">
+        <img src="https://files.catbox.moe/1w7174.jpg">
+        <img src="https://files.catbox.moe/ce4try.jpg">
+        <img src="https://files.catbox.moe/gz4e65.jpg">
+        <img src="https://files.catbox.moe/s5wtt3.jpg">
+        
+        <div class="v-item"><iframe src="https://streamable.com/e/ja4h4z" frameborder="0" width="100%" height="100%" allowfullscreen></iframe></div>
+        <div class="v-item"><iframe src="https://streamable.com/e/i25319" frameborder="0" width="100%" height="100%" allowfullscreen></iframe></div>
+        <div class="v-item"><iframe src="https://streamable.com/e/hkul0k" frameborder="0" width="100%" height="100%" allowfullscreen></iframe></div>
+        <div class="v-item"><iframe src="https://streamable.com/e/8jq2uh" frameborder="0" width="100%" height="100%" allowfullscreen></iframe></div>
+        <div class="v-item"><iframe src="https://streamable.com/e/r6o9ef" frameborder="0" width="100%" height="100%" allowfullscreen></iframe></div>
+        <div class="v-item"><iframe src="https://streamable.com/e/key52q" frameborder="0" width="100%" height="100%" allowfullscreen></iframe></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function checkPass() {
+    if(document.getElementById('pass').value === '2711') {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'flex';
+    } else { alert('غلط 🙈'); }
+  }
+  function goMain() {
+    document.getElementById('step2').style.display = 'none';
+    document.getElementById('step3').style.display = 'block';
+  }
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+    document.getElementById(tabId).classList.add('active-page');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    window.scrollTo(0,0);
+  }
+</script>
+</body>
+</html>
